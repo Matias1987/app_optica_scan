@@ -34,7 +34,7 @@ export function VendedoresScreen({ navigation }: NativeStackScreenProps<Routes, 
         refreshing={loading && items.length > 0}
         onRefresh={refresh}
         contentContainerStyle={{ paddingBottom: bottom + 20 }}
-        ListEmptyComponent={loading ? <LoadingRows /> : error ? null : (
+        ListEmptyComponent={loading ? <LoadingRows /> : error ? undefined : (
           <Text>{items.length ? 'No hay coincidencias para esa búsqueda.' : 'No hay vendedores disponibles.'}</Text>
         )}
         renderItem={({ item }) => (

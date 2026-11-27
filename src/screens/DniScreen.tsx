@@ -87,7 +87,7 @@ export function DniScreen({ navigation, CodeReader }: Props) {
                 )} />
             ))}
           </Section>
-          <Button mode="contained" onPress={save}>Guardar DNI</Button>
+          <Button mode="contained" onPress={() => void save()}>Guardar DNI</Button>
           <Button onPress={() => {
             clearDniData();
             reset(formValues());

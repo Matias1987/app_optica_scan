@@ -13,6 +13,7 @@ module.exports = {
     ],
   },
   plugins: [
+    'expo-font',
     ['react-native-vision-camera', { enableMicrophonePermission: false, enableCodeScanner: true }],
     './plugins/withWindowsCmakeStaging',
   ],

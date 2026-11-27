@@ -1,0 +1,4 @@
+{
+  "gradle.nestedProjects": ["android"],
+  "java.import.gradle.wrapper.enabled": true
+}

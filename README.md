@@ -4,7 +4,7 @@ Aplicación Android en React Native y TypeScript. Permite seleccionar una sucurs
 
 ## Ejecutar en Android
 
-Se requiere Node.js 22.16 o posterior, JDK 17 y Android Studio con Android SDK 36, Android SDK Build-Tools 36.0.0, las herramientas de plataforma, NDK 27.1.12297006 y CMake. Configurá `JAVA_HOME` y `ANDROID_HOME`. Para probar la lectura por cámara, usá preferentemente un teléfono Android con depuración USB. La app requiere una compilación nativa por VisionCamera y ML Kit.
+Para Expo SDK 58, usá Node.js 22.16 o posterior de la rama 22, 24.3 o posterior de la rama 24, o Node.js 26 o posterior. Instalá JDK 17 y Android Studio con Android SDK 37, Android SDK Build-Tools 37.0.0, las herramientas de plataforma, NDK 27.1.12297006 y CMake. Configurá `JAVA_HOME` y `ANDROID_HOME`. Para probar la lectura por cámara, usá preferentemente un teléfono Android con depuración USB. La app requiere una compilación nativa por VisionCamera y ML Kit.
 
 ```powershell
 npm ci
