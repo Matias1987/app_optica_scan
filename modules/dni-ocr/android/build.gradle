@@ -1,0 +1,19 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.escanerdatos.ocr'
+version = '1.0.0'
+
+android {
+  namespace 'com.escanerdatos.ocr'
+  defaultConfig {
+    versionCode 1
+    versionName project.version.toString()
+  }
+}
+
+dependencies {
+  implementation 'com.google.mlkit:text-recognition:16.0.1'
+}
