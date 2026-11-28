@@ -12,4 +12,5 @@ export const config = {
   receta: env('RECETA_ENDPOINT', '/api/recetas/procesar'),
   vendedores: env('VENDEDORES_ENDPOINT', '/api/vendedores'),
   confirmacion: env('CONFIRMACION_ENDPOINT', '/api/operaciones/confirmar'),
+  sucursales: env('SUCURSALES_ENDPOINT', '/api/sucursales'),
 };

@@ -1,0 +1,9 @@
+com.escanerdatos.ocr.dni-ocr-pngs-0 C:\Users\Usuario\Documents\projects\optica\android_escaner\app_optica_scan\modules\dni-ocr\android\build\generated\res\pngs\release
+com.escanerdatos.ocr.dni-ocr-updated_navigation_xml-1 C:\Users\Usuario\Documents\projects\optica\android_escaner\app_optica_scan\modules\dni-ocr\android\build\generated\updated_navigation_xml\release
+com.escanerdatos.ocr.dni-ocr-mergeReleaseResources-2 C:\Users\Usuario\Documents\projects\optica\android_escaner\app_optica_scan\modules\dni-ocr\android\build\intermediates\incremental\release\mergeReleaseResources\merged.dir
+com.escanerdatos.ocr.dni-ocr-mergeReleaseResources-3 C:\Users\Usuario\Documents\projects\optica\android_escaner\app_optica_scan\modules\dni-ocr\android\build\intermediates\incremental\release\mergeReleaseResources\stripped.dir
+com.escanerdatos.ocr.dni-ocr-release-4 C:\Users\Usuario\Documents\projects\optica\android_escaner\app_optica_scan\modules\dni-ocr\android\build\intermediates\merged_res\release\mergeReleaseResources
+com.escanerdatos.ocr.dni-ocr-release-5 C:\Users\Usuario\Documents\projects\optica\android_escaner\app_optica_scan\modules\dni-ocr\android\build\intermediates\packaged_res\release\packageReleaseResources
+com.escanerdatos.ocr.dni-ocr-main-6 C:\Users\Usuario\Documents\projects\optica\android_escaner\app_optica_scan\modules\dni-ocr\android\src\main\res
+com.escanerdatos.ocr.dni-ocr-release-7 C:\Users\Usuario\Documents\projects\optica\android_escaner\app_optica_scan\modules\dni-ocr\android\src\release\res
+gradleHome-0 C:\Users\Usuario\.gradle

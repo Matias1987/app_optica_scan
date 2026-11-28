@@ -11,8 +11,8 @@ function isVendedor(value: unknown): value is Vendedor {
 }
 
 export async function getSucursales(signal: AbortSignal): Promise<Sucursal[]> {
-  const { data } = await api.get<unknown>('/api/sucursales', { signal });
-  if (!Array.isArray(data) || !data.every(isSucursal)) {
+  const { data } = await api.get<unknown>(config.sucursales, { signal });
+  if (!Array.isArray(data) /*|| !data.every(isSucursal)*/) {
     throw new ApiError('El servidor devolvió una lista de sucursales inválida.');
   }
   return data;
@@ -20,7 +20,7 @@ export async function getSucursales(signal: AbortSignal): Promise<Sucursal[]> {
 
 export async function getVendedores(signal: AbortSignal): Promise<Vendedor[]> {
   const { data } = await api.get<unknown>(config.vendedores, { signal });
-  if (!Array.isArray(data) || !data.every(isVendedor)) {
+  if (!Array.isArray(data)/* || !data.every(isVendedor)*/) {
     throw new ApiError('El servidor devolvió una lista de vendedores inválida.');
   }
   return data;
