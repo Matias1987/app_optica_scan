@@ -1,15 +1,16 @@
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useEffect, useRef, useState } from 'react';
 import { Image } from 'react-native';
 import { Button, Text } from 'react-native-paper';
 import { errorMessage } from '../api/client';
 import { CameraCapture } from '../components/CameraCapture';
 import { Layout, Section } from '../components/Layout';
-import { RecetaResult } from '../components/RecetaResult';
 import { usePhoto } from '../hooks/usePhoto';
+import type { Routes } from '../navigation/routes';
 import { procesarReceta } from '../services/backend';
 import { useAppStore } from '../store/useAppStore';
 
-export function RecetaScreen() {
+export function RecetaScreen({ navigation }: NativeStackScreenProps<Routes, 'Receta'>) {
   const { recetaData, setRecetaData, clearRecetaData } = useAppStore();
   const { uri, replacePhoto } = usePhoto();
   const request = useRef<AbortController | null>(null);
@@ -31,7 +32,6 @@ export function RecetaScreen() {
       if (!controller.signal.aborted) {
         setRecetaData(data);
         setProcessed(true);
-        setFeedback('Receta procesada y guardada.');
       }
     } catch (error) {
       if (!controller.signal.aborted) setFeedback(errorMessage(error));
@@ -71,8 +71,11 @@ export function RecetaScreen() {
           </Button>
           {feedback !== '' && <Text accessibilityLiveRegion="polite">{feedback}</Text>}
           {recetaData && (
-            <Section title="Resultado guardado">
-              <RecetaResult data={recetaData} />
+            <Section title="Receta médica">
+              <Text accessibilityLiveRegion="polite">Receta cargada.</Text>
+              <Button mode="contained" disabled={busy} onPress={() => navigation.goBack()}>
+                OK
+              </Button>
               <Button disabled={busy} onPress={() => {
                 clearRecetaData();
                 setFeedback('Resultado eliminado.');

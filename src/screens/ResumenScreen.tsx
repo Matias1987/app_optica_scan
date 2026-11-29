@@ -5,7 +5,6 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { Button, Dialog, Portal, Text } from 'react-native-paper';
 import { errorMessage } from '../api/client';
 import { ErrorState, Layout, Section } from '../components/Layout';
-import { RecetaResult } from '../components/RecetaResult';
 import { useVendedores } from '../hooks/useVendedores';
 import type { Routes } from '../navigation/routes';
 import { confirmarOperacion } from '../services/backend';
@@ -70,7 +69,9 @@ export function ResumenScreen({ navigation, route }: NativeStackScreenProps<Rout
           {dniData.fechaEmision && <Text>Emisión · {dniData.fechaEmision}</Text>}
         </Section>
       )}
-      {recetaData && <Section title="Receta médica"><RecetaResult data={recetaData} /></Section>}
+      <Section title="Receta médica">
+        <Text>{recetaData ? 'Receta cargada' : 'Receta no cargada'}</Text>
+      </Section>
       {sendError !== '' && <ErrorState message={sendError} />}
       <Button mode="contained" loading={busy} disabled={busy || sucursalId === null || vendedorId === null} onPress={() => setDialog(true)}>
         Confirmar y enviar
@@ -78,7 +79,7 @@ export function ResumenScreen({ navigation, route }: NativeStackScreenProps<Rout
       <Portal>
         <Dialog visible={dialog} onDismiss={() => setDialog(false)}>
           <Dialog.Title>¿Enviar la operación?</Dialog.Title>
-          <Dialog.Content><Text>Se enviarán los datos que aparecen en el resumen.</Text></Dialog.Content>
+          <Dialog.Content><Text>Se enviará la operación con los datos cargados.</Text></Dialog.Content>
           <Dialog.Actions>
             <Button onPress={() => setDialog(false)}>Cancelar</Button>
             <Button onPress={send}>Enviar</Button>

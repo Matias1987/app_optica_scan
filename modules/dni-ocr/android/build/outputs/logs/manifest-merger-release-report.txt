@@ -1,14 +1,14 @@
 -- Merging decision tree log ---
 manifest
-ADDED from C:\Users\Usuario\Documents\projects\optica\android_escaner\app_optica_scan\modules\dni-ocr\android\src\main\AndroidManifest.xml:1:1-13
-INJECTED from C:\Users\Usuario\Documents\projects\optica\android_escaner\app_optica_scan\modules\dni-ocr\android\src\main\AndroidManifest.xml:1:1-13
+ADDED from C:\Users\Administrator\Documents\ChatGPT\escaner_datos\modules\dni-ocr\android\src\main\AndroidManifest.xml:1:1-13
+INJECTED from C:\Users\Administrator\Documents\ChatGPT\escaner_datos\modules\dni-ocr\android\src\main\AndroidManifest.xml:1:1-13
 	package
-		INJECTED from C:\Users\Usuario\Documents\projects\optica\android_escaner\app_optica_scan\modules\dni-ocr\android\src\main\AndroidManifest.xml
+		INJECTED from C:\Users\Administrator\Documents\ChatGPT\escaner_datos\modules\dni-ocr\android\src\main\AndroidManifest.xml
 uses-sdk
-INJECTED from C:\Users\Usuario\Documents\projects\optica\android_escaner\app_optica_scan\modules\dni-ocr\android\src\main\AndroidManifest.xml reason: use-sdk injection requested
-INJECTED from C:\Users\Usuario\Documents\projects\optica\android_escaner\app_optica_scan\modules\dni-ocr\android\src\main\AndroidManifest.xml
-INJECTED from C:\Users\Usuario\Documents\projects\optica\android_escaner\app_optica_scan\modules\dni-ocr\android\src\main\AndroidManifest.xml
+INJECTED from C:\Users\Administrator\Documents\ChatGPT\escaner_datos\modules\dni-ocr\android\src\main\AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from C:\Users\Administrator\Documents\ChatGPT\escaner_datos\modules\dni-ocr\android\src\main\AndroidManifest.xml
+INJECTED from C:\Users\Administrator\Documents\ChatGPT\escaner_datos\modules\dni-ocr\android\src\main\AndroidManifest.xml
 	android:targetSdkVersion
-		INJECTED from C:\Users\Usuario\Documents\projects\optica\android_escaner\app_optica_scan\modules\dni-ocr\android\src\main\AndroidManifest.xml
+		INJECTED from C:\Users\Administrator\Documents\ChatGPT\escaner_datos\modules\dni-ocr\android\src\main\AndroidManifest.xml
 	android:minSdkVersion
-		INJECTED from C:\Users\Usuario\Documents\projects\optica\android_escaner\app_optica_scan\modules\dni-ocr\android\src\main\AndroidManifest.xml
+		INJECTED from C:\Users\Administrator\Documents\ChatGPT\escaner_datos\modules\dni-ocr\android\src\main\AndroidManifest.xml

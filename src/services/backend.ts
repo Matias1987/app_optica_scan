@@ -31,8 +31,8 @@ export async function procesarReceta(uri: string, signal: AbortSignal): Promise<
   // React Native FormData accepts file descriptors with a local URI.
   form.append('imagen', { uri, name: 'receta.jpg', type: 'image/jpeg' } as unknown as Blob);
   const { data } = await api.post<unknown>(config.receta, form, {
+    baseURL: config.recetaBaseURL || config.baseURL,
     signal,
-    headers: { 'Content-Type': 'multipart/form-data' },
   });
   if (!data || typeof data !== 'object' || Array.isArray(data) || !cleanReceta(data as JsonObject)) {
     throw new ApiError('El servidor no devolvió datos de la receta.');

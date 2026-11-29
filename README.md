@@ -11,7 +11,17 @@ npm ci
 Copy-Item .env.example .env
 ```
 
-Completá `API_BASE_URL` con la URL HTTPS de tu backend, por ejemplo `https://api.ejemplo.com`. Las otras tres variables aceptan rutas relativas a esa base. Volvé a iniciar Metro al modificar el archivo. La configuración queda incluida en la aplicación, así que no debe contener secretos.
+Completá `API_BASE_URL` con la URL HTTPS de tu backend, por ejemplo `https://api.ejemplo.com`. Si procesás las recetas en otro servidor, configurá `RECETA_BASE_URL` con su URL base y `RECETA_ENDPOINT` con la ruta relativa. Si dejás `RECETA_BASE_URL` vacía, también se usa `API_BASE_URL` para las recetas. Volvé a iniciar Metro al modificar el archivo. La configuración queda incluida en la aplicación, así que no debe contener secretos.
+
+Para probar un backend HTTP desde un teléfono, usá la IP del servidor accesible desde el teléfono y datos ficticios. Para generar un APK release de prueba, definí ambas variables en la misma terminal que ejecuta Gradle.
+
+```powershell
+$env:API_BASE_URL = 'http://192.168.1.20:3000'
+$env:API_ALLOW_HTTP = '1'
+.\android\gradlew.bat -p android :app:assembleRelease
+```
+
+Para volver a compilar con HTTPS, quitá `API_ALLOW_HTTP` de la terminal y del `.env` si la agregaste ahí, y configurá `API_BASE_URL` con la dirección HTTPS.
 
 ```powershell
 npm run android
