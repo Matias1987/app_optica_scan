@@ -2,6 +2,8 @@ import { api, ApiError } from '../api/client';
 import { config } from '../constants/config';
 import type { JsonObject, Operacion, Sucursal, Vendedor } from '../types/domain';
 import { cleanReceta } from '../utils/payload';
+import { compressImageForUpload } from '../utils/compressImageForUpload';
+import { deletePhoto, type CapturedPhoto } from '../utils/photo';
 import { isSucursal } from '../utils/sucursal';
 
 function isVendedor(value: unknown): value is Vendedor {
@@ -26,18 +28,31 @@ export async function getVendedores(signal: AbortSignal): Promise<Vendedor[]> {
   return data;
 }
 
-export async function procesarReceta(uri: string, signal: AbortSignal): Promise<JsonObject> {
-  const form = new FormData();
-  // React Native FormData accepts file descriptors with a local URI.
-  form.append('imagen', { uri, name: 'receta.jpg', type: 'image/jpeg' } as unknown as Blob);
-  const { data } = await api.post<unknown>(config.receta, form, {
-    baseURL: config.recetaBaseURL || config.baseURL,
-    signal,
-  });
-  if (!data || typeof data !== 'object' || Array.isArray(data) || !cleanReceta(data as JsonObject)) {
-    throw new ApiError('El servidor no devolvió datos de la receta.');
+export async function procesarReceta(photo: CapturedPhoto, signal: AbortSignal): Promise<JsonObject> {
+  let image;
+  try {
+    image = await compressImageForUpload(photo, signal);
+  } catch (error) {
+    if (signal.aborted) throw error;
+    throw new ApiError('No se pudo preparar la imagen para enviarla. Volvé a tomar la foto.');
   }
-  return data as JsonObject;
+
+  try {
+    signal.throwIfAborted();
+    const form = new FormData();
+    // React Native FormData accepts file descriptors with a local URI.
+    form.append('imagen', { uri: image.uri, name: 'receta.jpg', type: image.mimeType } as unknown as Blob);
+    const { data } = await api.post<unknown>(config.receta, form, {
+      baseURL: config.recetaBaseURL || config.baseURL,
+      signal,
+    });
+    if (!data || typeof data !== 'object' || Array.isArray(data) || !cleanReceta(data as JsonObject)) {
+      throw new ApiError('El servidor no devolvió datos de la receta.');
+    }
+    return data as JsonObject;
+  } finally {
+    if (image.uri !== photo.uri) deletePhoto(image.uri);
+  }
 }
 
 export async function confirmarOperacion(payload: Operacion): Promise<void> {

@@ -24,7 +24,8 @@ export function VendedoresScreen({ navigation }: NativeStackScreenProps<Routes, 
 
   return (
     <View style={{ flex: 1, width: '100%', maxWidth: 660, alignSelf: 'center', paddingLeft: left + 20, paddingRight: right + 20, paddingTop: 16, gap: 8 }}>
-      <Searchbar placeholder="Buscar por nombre" accessibilityLabel="Buscar por nombre" value={query} onChangeText={setQuery} />
+      <Searchbar placeholder="Buscar por nombre" accessibilityLabel="Buscar por nombre" value={query} onChangeText={setQuery}
+        style={{ backgroundColor: colors.surfaceVariant }} inputStyle={{ color: colors.onSurface }} />
       <Button icon="refresh" disabled={loading} onPress={refresh}>Actualizar lista</Button>
       {error !== '' && <ErrorState message={error} retry={refresh} />}
       <FlatList
@@ -40,8 +41,11 @@ export function VendedoresScreen({ navigation }: NativeStackScreenProps<Routes, 
         renderItem={({ item }) => (
           <List.Item title={item.nombre} description={`ID ${item.id}`}
             accessibilityRole="radio" accessibilityState={{ checked: item.id === selected }}
-            style={{ borderRadius: 12, backgroundColor: item.id === selected ? colors.secondaryContainer : colors.surface }}
-            right={props => <List.Icon {...props} icon={item.id === selected ? 'radiobox-marked' : 'radiobox-blank'} />}
+            style={{ borderRadius: 12, backgroundColor: item.id === selected ? colors.primaryContainer : colors.surface }}
+            titleStyle={item.id === selected ? { color: colors.onPrimaryContainer } : undefined}
+            descriptionStyle={item.id === selected ? { color: colors.onPrimaryContainer } : undefined}
+            right={props => <List.Icon {...props} color={item.id === selected ? colors.onPrimaryContainer : props.color}
+              icon={item.id === selected ? 'radiobox-marked' : 'radiobox-blank'} />}
             onPress={() => {
               setVendedorId(item.id);
               navigation.popTo('Inicio', { vendedor: item });

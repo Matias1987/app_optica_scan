@@ -21,6 +21,7 @@ test('acepta PDF417 de frente y de reverso', () => {
     'X', '30/07/2020', '', '', '30/07/2035', '', '', ''].join('@');
   assert.deepEqual(decodeDniCode([{ type: 'qr', value: 'https://example.org' }, { type: 'pdf-417', value: pdf417 }]), expected);
   assert.deepEqual(decodeDniCode([{ type: 'pdf-417', value: back }]), expected);
+  assert.deepEqual(decodeDniCode([{ type: 'pdf-417', value: `${pdf417}@` }]), expected);
 });
 
 test('descarta códigos ajenos, incompletos o de tipo incorrecto', () => {

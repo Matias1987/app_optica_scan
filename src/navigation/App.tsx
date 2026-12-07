@@ -14,7 +14,14 @@ import type { Routes } from './routes';
 const Stack = createNativeStackNavigator<Routes>();
 const navigationTheme = {
   ...DefaultTheme,
-  colors: { ...DefaultTheme.colors, background: theme.colors.background, primary: theme.colors.primary },
+  colors: {
+    ...DefaultTheme.colors,
+    background: theme.colors.background,
+    primary: theme.colors.primary,
+    card: theme.colors.surface,
+    text: theme.colors.onSurface,
+    border: theme.colors.outline,
+  },
 };
 
 export function App() {
@@ -22,7 +29,12 @@ export function App() {
     <SafeAreaProvider>
       <PaperProvider theme={theme}>
         <NavigationContainer theme={navigationTheme}>
-          <Stack.Navigator screenOptions={{ headerTintColor: theme.colors.primary, headerShadowVisible: false }}>
+          <Stack.Navigator screenOptions={{
+            headerTintColor: theme.colors.primary,
+            headerTitleStyle: { color: theme.colors.onSurface },
+            headerShadowVisible: false,
+            statusBarStyle: 'dark',
+          }}>
             <Stack.Screen name="Inicio" component={HomeScreen} options={{ title: 'Escáner de Datos' }} />
             <Stack.Screen name="Dni" options={{ title: 'Documento de identidad' }}>
               {props => <DniScreen {...props} CodeReader={VisionDniCodeReader} />}

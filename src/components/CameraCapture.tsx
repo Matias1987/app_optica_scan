@@ -1,14 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Linking, StyleSheet, View } from 'react-native';
 import { useFocusEffect, useIsFocused } from '@react-navigation/native';
-import { deletePhoto } from '../utils/photo';
+import { deletePhoto, type CapturedPhoto } from '../utils/photo';
 import { Button, Text } from 'react-native-paper';
 import { Camera, useCameraDevice, useCameraPermission } from 'react-native-vision-camera';
 import type { CodeScanner } from 'react-native-vision-camera';
+import { theme } from '../theme/theme';
 import { ErrorState } from './Layout';
 
 type Props = { onCancel: () => void } & (
-  | { onCapture: (uri: string) => void; scanner?: never }
+  | { onCapture: (photo: CapturedPhoto) => void; scanner?: never }
   | { scanner: CodeScanner; onCapture?: never }
 );
 
@@ -43,7 +44,7 @@ export function CameraCapture({ onCapture, scanner, onCancel }: Props) {
     try {
       const result = await camera.current.takePhoto();
       const uri = `file://${result.path}`;
-      if (mounted.current) onCapture(uri);
+      if (mounted.current) onCapture({ uri, width: result.width, height: result.height });
       else deletePhoto(uri);
     } catch {
       setError('No se pudo tomar la foto. Volvé a intentarlo.');
@@ -92,5 +93,5 @@ export function CameraCapture({ onCapture, scanner, onCancel }: Props) {
 }
 
 const styles = StyleSheet.create({
-  preview: { width: '100%', aspectRatio: 3 / 4, maxHeight: 520, borderRadius: 16, overflow: 'hidden', backgroundColor: '#162421' },
+  preview: { width: '100%', aspectRatio: 3 / 4, maxHeight: 520, borderRadius: 16, overflow: 'hidden', backgroundColor: theme.colors.onSurface },
 });

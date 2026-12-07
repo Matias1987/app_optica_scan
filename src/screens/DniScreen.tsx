@@ -63,6 +63,10 @@ export function DniScreen({ navigation, CodeReader }: Props) {
         <>
           <CodeReader onCodes={scan.readCodes} onCancel={cancelScan} />
           {scan.error && <Text accessibilityLiveRegion="polite">{scan.error}</Text>}
+          <Button onPress={() => {
+            hasReview.current = true;
+            scan.stop();
+          }}>Cargar DNI manualmente</Button>
         </>
       ) : (
         <>

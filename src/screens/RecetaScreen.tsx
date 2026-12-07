@@ -12,7 +12,7 @@ import { useAppStore } from '../store/useAppStore';
 
 export function RecetaScreen({ navigation }: NativeStackScreenProps<Routes, 'Receta'>) {
   const { recetaData, setRecetaData, clearRecetaData } = useAppStore();
-  const { uri, replacePhoto } = usePhoto();
+  const { photo, replacePhoto } = usePhoto();
   const request = useRef<AbortController | null>(null);
   const [camera, setCamera] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -22,13 +22,13 @@ export function RecetaScreen({ navigation }: NativeStackScreenProps<Routes, 'Rec
   useEffect(() => () => request.current?.abort(), []);
 
   async function processPhoto() {
-    if (!uri || request.current) return;
+    if (!photo || request.current) return;
     const controller = new AbortController();
     request.current = controller;
     setBusy(true);
     setFeedback('');
     try {
-      const data = await procesarReceta(uri, controller.signal);
+      const data = await procesarReceta(photo, controller.signal);
       if (!controller.signal.aborted) {
         setRecetaData(data);
         setProcessed(true);
@@ -53,9 +53,9 @@ export function RecetaScreen({ navigation }: NativeStackScreenProps<Routes, 'Rec
         }} />
       ) : (
         <>
-          {uri && (
+          {photo && (
             <Section title="Vista previa">
-              <Image source={{ uri }} resizeMode="contain" accessibilityLabel="Foto de la receta"
+              <Image source={{ uri: photo.uri }} resizeMode="contain" accessibilityLabel="Foto de la receta"
                 style={{ width: '100%', height: 320, borderRadius: 12 }} />
               <Button mode="contained" loading={busy} disabled={busy} onPress={processPhoto}>
                 {processed ? 'Reprocesar imagen' : 'Procesar imagen'}
@@ -67,7 +67,7 @@ export function RecetaScreen({ navigation }: NativeStackScreenProps<Routes, 'Rec
             </Section>
           )}
           <Button icon="camera" mode="outlined" disabled={busy} onPress={() => setCamera(true)}>
-            {uri ? 'Reemplazar imagen' : 'Escanear receta'}
+            {photo ? 'Reemplazar imagen' : 'Escanear receta'}
           </Button>
           {feedback !== '' && <Text accessibilityLiveRegion="polite">{feedback}</Text>}
           {recetaData && (

@@ -1,6 +1,6 @@
 {
   "gradle.nestedProjects": ["android"],
   "java.import.gradle.wrapper.enabled": true,
-  "java.import.gradle.java.home": "C:/Program Files/Java/jdk-21",
+  "java.import.gradle.java.home": "C:/Users/Usuario/.gradle/jdks/eclipse_adoptium-17-amd64-windows.2",
   "java.configuration.updateBuildConfiguration": "interactive"
 }

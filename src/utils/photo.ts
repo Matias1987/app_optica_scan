@@ -1,5 +1,11 @@
 import { File } from 'expo-file-system';
 
+export interface CapturedPhoto {
+  uri: string;
+  width: number;
+  height: number;
+}
+
 export function deletePhoto(uri: string) {
   try {
     const file = new File(uri);

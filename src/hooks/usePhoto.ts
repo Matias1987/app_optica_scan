@@ -1,29 +1,29 @@
 import { useEffect, useRef, useState } from 'react';
-import { deletePhoto } from '../utils/photo';
+import { deletePhoto, type CapturedPhoto } from '../utils/photo';
 
 export function usePhoto() {
-  const [uri, setUri] = useState<string | null>(null);
-  const current = useRef<string | null>(null);
+  const [photo, setPhoto] = useState<CapturedPhoto | null>(null);
+  const current = useRef<CapturedPhoto | null>(null);
   const mounted = useRef(true);
 
   useEffect(() => {
     mounted.current = true;
     return () => {
       mounted.current = false;
-      if (current.current) deletePhoto(current.current);
+      if (current.current) deletePhoto(current.current.uri);
       current.current = null;
     };
   }, []);
 
-  function replacePhoto(next: string | null) {
+  function replacePhoto(next: CapturedPhoto | null) {
     if (!mounted.current) {
-      if (next) deletePhoto(next);
+      if (next) deletePhoto(next.uri);
       return;
     }
-    if (current.current && current.current !== next) deletePhoto(current.current);
+    if (current.current && current.current.uri !== next?.uri) deletePhoto(current.current.uri);
     current.current = next;
-    setUri(next);
+    setPhoto(next);
   }
 
-  return { uri, replacePhoto };
+  return { photo, replacePhoto };
 }

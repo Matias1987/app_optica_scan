@@ -29,7 +29,7 @@ function decode(code: DniCode): DniData | undefined {
 
   if (code.type !== 'pdf-417') return;
   // PDF417 cards with the barcode on the front use a trámite-first layout.
-  if (fields.length === 8 || fields.length === 9) {
+  if (fields.length === 8 || fields.length === 9 || (fields.length === 10 && fields[9] === '')) {
     const [tramite, apellido, nombre, sexo, dni, ejemplar, nacimiento, emision] = fields;
     if (!/^\d{9,11}$/.test(tramite) || !/^[A-Z]{1,2}$/.test(ejemplar)) return;
     return documentData(dni, apellido, nombre, nacimiento, emision, sexo);
